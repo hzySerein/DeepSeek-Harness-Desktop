@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "packageName": "dsh-plugin-session-delete",
+  "version": "1.0.0",
+  "file": "dsh-plugin-session-delete-1.0.0-b09bc3fb3f7d.tgz",
+  "sha256": "b09bc3fb3f7dd5a7ff38192f841c05b116be9e04ff3f0e2634b4ea1d391a79e1",
+  "files": {
+    "lib/index.js": "0b5a65e2f8137d49ebcc0a0a3b9ba2c869e85393792e034dca3d88e611ea1c32",
+    "lib/client.js": "96b4be8c443bf8180391ca2f1d54a9ba1acb9b2e3e3cd4a8bb498b99ba963e10",
+    "lib/invariant.js": "5bb18f921c792e663701d002f67065f54db223516ca794fd738c6cea14706880"
+  },
+  "minimumDshVersion": "0.1.0-rc.6",
+  "managedBy": "deepseek-harness-desktop"
+}

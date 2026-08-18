@@ -1,0 +1,94 @@
+{
+  "name": "deepseek-harness-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop wrapper for DeepSeek Harness Web UI",
+  "main": "desktop/main.js",
+  "author": "DeepSeek Harness",
+  "license": "MIT",
+  "scripts": {
+    "desktop:dev": "npm run prepare:desktop && electron .",
+    "desktop:pack": "npm run prepare:desktop && electron-builder --dir",
+    "desktop:dist": "npm run prepare:desktop && electron-builder",
+    "desktop:dist:mac": "npm run prepare:desktop && electron-builder --mac",
+    "desktop:dist:win": "npm run prepare:desktop && electron-builder --win",
+    "desktop:dist:linux": "npm run prepare:desktop && electron-builder --linux",
+    "check:desktop": "node --check desktop/main.js && node --check desktop/preload.js && node --check desktop/harness-runtime.js && node --check desktop/plugin-bootstrap.js",
+    "test:desktop": "node --test desktop/*.test.js",
+    "build:plugin": "npm --prefix plugins/session-delete run build",
+    "test:plugin": "npm --prefix plugins/session-delete run test",
+    "pack:plugin": "node scripts/prepare-session-delete-plugin.mjs",
+    "prepare:desktop": "npm run build:plugin && npm run pack:plugin",
+    "test:desktop:plugins": "npm run test:plugin && npm run test:desktop",
+    "test:reproducible-plugin": "node scripts/test-reproducible-plugin.mjs",
+    "prepare:plugin": "node scripts/prepare-session-delete-plugin.mjs",
+    "check:plugin": "node scripts/prepare-session-delete-plugin.mjs --check",
+    "test:integration": "node scripts/run-integration-tests.mjs"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ai.deepseek.harness",
+    "productName": "DeepSeek Harness",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "desktop/assets"
+    },
+    "files": [
+      "desktop/**/*",
+      "!desktop/**/*.test.js",
+      "dist/**/*",
+      "build/**/*",
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bundled-plugins",
+        "to": "bundled-plugins",
+        "filter": [
+          "**/manifest.json",
+          "**/*.tgz"
+        ]
+      }
+    ],
+    "extraMetadata": {
+      "main": "desktop/main.js"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "desktop/assets/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "desktop/assets/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "icon": "desktop/assets/icon.png",
+      "category": "Development",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DeepSeek Harness"
+    }
+  }
+}

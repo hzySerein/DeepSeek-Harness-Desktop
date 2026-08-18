@@ -1,0 +1,8 @@
+# The official workspace plugin owns both single-value UI slots. This package
+# replaces it with the same UI plus the permanent session-delete action.
+- id: ui-workspace
+  disabled: true
+
+- insert:
+    - id: session-delete
+      name: dsh-plugin-session-delete
